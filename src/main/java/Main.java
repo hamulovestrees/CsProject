@@ -1,8 +1,11 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+
 public class Main {
     public static void main(String[] args) {
-        Department d = new Department("computer scence");
-        System.out.println(d);
-        System.out.println(Department.isDepartmentNameValid("math 201"));
-        System.out.println(new Department("cs 101"));
+        Assignment a = new Assignment("lab 1", 20);
+        a.setScores(new ArrayList<>(Arrays.asList(80, 90, 100)));
+        System.out.println(a);
+        System.out.println(a.calcAssignmentAvg());
     }
 }
