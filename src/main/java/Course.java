@@ -104,6 +104,41 @@ public class Course {
     }
 
 
+    public int[] calcStudentsAverage() {
+        int[] averages = new int[registeredStudents.size()];
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            double total = 0;
+
+            for (int j = 0; j < assignments.size(); j++) {
+                Integer score = assignments.get(j).getScores().get(i);
+
+                if (score != null) {
+                    total += score * assignments.get(j).getWeight();
+                }
+            }
+
+            averages[i] = (int) Math.round(total / 100);
+        }
+
+        return averages;
+    }
+
+
+
+    public void generateScores() {
+        for (Assignment assignment : assignments) {
+            assignment.generateRandomScore();
+        }
+
+        int[] averages = calcStudentsAverage();
+
+        for (int i = 0; i < averages.length; i++) {
+            finalScores.set(i, averages[i]);
+        }
+    }
+
+    public void displayScores() {
         System.out.printf("%15s\n", "Final Score");
 
         for (int i = 0; i < registeredStudents.size(); i++) {
