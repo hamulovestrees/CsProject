@@ -20,7 +20,7 @@ public class Util {
                 continue;
             }
 
-            if (result.isEmpty()) {
+            if (!result.isEmpty()) {
                 result += " ";
             }
 
